@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Celerity HTTP Server</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Celerity HTTP Server</h1>
+    <p class="tag">A high-performance, concurrent HTTP/1.1 server written from scratch in C++20.</p>
+
+    <p>If you can read this, the server accepted your connection, parsed your
+       HTTP request, routed it to the static file handler, and streamed this file
+       back over a non-blocking socket — all driven by an epoll/kqueue event loop
+       and a worker thread pool.</p>
+
+    <h2>Try these</h2>
+    <ul>
+      <li><code>GET /</code> &mdash; this page</li>
+      <li><a href="/health"><code>GET /health</code></a> &mdash; plain-text health check</li>
+      <li><a href="/api/info"><code>GET /api/info</code></a> &mdash; a JSON route handler</li>
+      <li><code>GET /missing</code> &mdash; a 404 from the static handler</li>
+    </ul>
+
+    <p class="foot">Served by Celerity.</p>
+  </main>
+</body>
+</html>
