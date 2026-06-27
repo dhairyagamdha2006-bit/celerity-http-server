@@ -1,0 +1,26 @@
+services:
+  celerity:
+    build: .
+    image: celerity:latest
+    ports:
+      - "8080:8080"
+    command:
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8080"
+      - "--public-dir"
+      - "/app/public"
+      - "--workers"
+      - "4"
+      - "--log-level"
+      - "info"
+    restart: unless-stopped
+    healthcheck:
+      # Uses the built-in /health route. (No curl in the slim image, so probe
+      # with a tiny bash TCP check.)
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
